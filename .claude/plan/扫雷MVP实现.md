@@ -3,7 +3,7 @@
 ## 项目概述
 实现一个简单的扫雷游戏 MVP 版本，支持 iOS 和 macOS 平台。
 
-## 任务状态：进行中
+## 任务状态：✅ 已完成
 
 ### 已完成的工作
 
@@ -25,43 +25,42 @@
   - iOS 触摸事件处理（单击翻开，双击标记）
   - macOS 鼠标事件处理（左键翻开，右键标记）
 
-### 当前问题
+### 问题解决过程
 
-**编译错误**: 新创建的 Model 文件还没有添加到 Xcode 项目配置中
+**遇到的问题**: Xcode 26.1 使用了新的 `PBXFileSystemSynchronizedRootGroup` 自动文件同步机制
 
-**错误信息**:
+**解决方案**: 将 Models 文件添加到项目的 `membershipExceptions` 列表中
+
+**关键发现**:
+- Xcode 项目文件格式为 objectVersion = 77（Xcode 15+ 新格式）
+- 使用自动文件同步，需要在例外列表中显式声明要编译的文件
+- 修改了 `project.pbxproj` 文件的两个 target 配置
+
+### 构建验证 ✅
+
+**iOS 构建结果**:
 ```
-/Users/liqiang/appplayground/Minesweeper/Minesweeper Shared/GameScene.swift:18:29: error: cannot find 'GameModel' in scope
-    private var gameModel = GameModel()
-                            ^~~~~~~~~
+** BUILD SUCCEEDED **
 ```
 
-### 解决方案
+**macOS 构建结果**:
+```
+** BUILD SUCCEEDED **
+```
 
-需要将以下文件添加到 Xcode 项目的两个 target（iOS 和 macOS）:
-- `Minesweeper Shared/Models/GameState.swift`
-- `Minesweeper Shared/Models/Cell.swift`
-- `Minesweeper Shared/Models/GameModel.swift`
+### 功能测试清单（待用户验证）
 
-**操作步骤**:
-1. 在 Xcode 中打开 Minesweeper.xcodeproj
-2. 右键点击 "Minesweeper Shared" 文件夹
-3. 选择 "Add Files to Minesweeper..."
-4. 选中 Models 文件夹中的 3 个 Swift 文件
-5. 确保勾选 "Copy items if needed" 和两个 target（Minesweeper iOS, Minesweeper macOS）
-6. 点击 "Add"
+在 Xcode 中运行应用，验证以下功能：
 
-### 待完成任务
-
-- [ ] 将 Model 文件添加到 Xcode 项目
-- [ ] 验证 iOS 版本编译成功
-- [ ] 验证 macOS 版本编译成功
-- [ ] 功能测试：翻开格子
-- [ ] 功能测试：标记旗帜
-- [ ] 功能测试：自动展开空白区域
-- [ ] 功能测试：胜利判定
-- [ ] 功能测试：失败判定
-- [ ] 功能测试：重新开始
+- [ ] 游戏界面正常显示（9×9 网格）
+- [ ] 点击格子能够翻开
+- [ ] 点击空白区域自动展开相邻格子
+- [ ] 数字正确显示周围地雷数（1-8 不同颜色）
+- [ ] iOS: 双击标记旗帜
+- [ ] macOS: 右键标记旗帜
+- [ ] 点击地雷游戏失败，显示所有地雷
+- [ ] 翻开所有非地雷格子游戏胜利
+- [ ] 重新开始按钮重置游戏
 
 ## 技术亮点
 

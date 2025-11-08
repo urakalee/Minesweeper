@@ -19,6 +19,9 @@
 				Assets.xcassets,
 				GameScene.sks,
 				GameScene.swift,
+				"Models/Cell.swift",
+				"Models/GameModel.swift",
+				"Models/GameState.swift",
 			);
 			target = D5CB8AA32EBED79600F819C8 /* Minesweeper iOS */;
 		};
@@ -29,6 +32,9 @@
 				Assets.xcassets,
 				GameScene.sks,
 				GameScene.swift,
+				"Models/Cell.swift",
+				"Models/GameModel.swift",
+				"Models/GameState.swift",
 			);
 			target = D5CB8AB42EBED79600F819C8 /* Minesweeper macOS */;
 		};
