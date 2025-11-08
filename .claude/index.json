@@ -1,0 +1,162 @@
+{
+  "timestamp": "2025-11-08T09:48:02.000Z",
+  "project_name": "Minesweeper",
+  "analysis_version": "1.0",
+  "total_files_estimated": 17,
+  "scanned_files": 17,
+  "coverage_percentage": 100.0,
+  "modules": [
+    {
+      "name": "Minesweeper Shared",
+      "path": "Minesweeper Shared/",
+      "type": "shared_code",
+      "language": "swift",
+      "entry_points": [
+        "GameScene.swift"
+      ],
+      "interfaces": [
+        "GameScene class",
+        "newGameScene() factory method",
+        "Touch/Mouse event extensions"
+      ],
+      "key_files": [
+        "GameScene.swift",
+        "GameScene.sks",
+        "Actions.sks",
+        "Assets.xcassets/"
+      ],
+      "test_coverage": "none",
+      "data_models": [
+        "SKLabelNode (label)",
+        "SKShapeNode (spinnyNode)"
+      ],
+      "dependencies": [
+        "SpriteKit"
+      ]
+    },
+    {
+      "name": "Minesweeper iOS",
+      "path": "Minesweeper iOS/",
+      "type": "ios_app",
+      "language": "swift",
+      "entry_points": [
+        "AppDelegate.swift",
+        "GameViewController.swift"
+      ],
+      "interfaces": [
+        "UIApplicationDelegate",
+        "UIViewController SpriteKit integration"
+      ],
+      "key_files": [
+        "AppDelegate.swift",
+        "GameViewController.swift",
+        "Base.lproj/Main.storyboard",
+        "Base.lproj/LaunchScreen.storyboard"
+      ],
+      "test_coverage": "none",
+      "data_models": [
+        "UIWindow",
+        "SKView"
+      ],
+      "dependencies": [
+        "UIKit",
+        "SpriteKit",
+        "GameplayKit"
+      ]
+    },
+    {
+      "name": "Minesweeper macOS",
+      "path": "Minesweeper macOS/",
+      "type": "macos_app",
+      "language": "swift",
+      "entry_points": [
+        "AppDelegate.swift",
+        "GameViewController.swift"
+      ],
+      "interfaces": [
+        "NSApplicationDelegate",
+        "NSViewController SpriteKit integration"
+      ],
+      "key_files": [
+        "AppDelegate.swift",
+        "GameViewController.swift",
+        "Base.lproj/Main.storyboard"
+      ],
+      "test_coverage": "none",
+      "data_models": [
+        "NSApplication",
+        "SKView"
+      ],
+      "dependencies": [
+        "Cocoa",
+        "SpriteKit",
+        "GameplayKit"
+      ]
+    }
+  ],
+  "build_system": {
+    "type": "xcode_project",
+    "config_files": [
+      "Minesweeper.xcodeproj/project.pbxproj"
+    ],
+    "targets": [
+      "Minesweeper iOS",
+      "Minesweeper macOS"
+    ],
+    "swift_version": "5.0",
+    "min_ios_version": "26.1",
+    "min_macos_version": "15.6"
+  },
+  "ignored_patterns": [
+    "node_modules/**",
+    ".git/**",
+    ".github/**",
+    "dist/**",
+    "build/**",
+    ".next/**",
+    "__pycache__/**",
+    "*.lock",
+    "*.log",
+    "*.bin",
+    "*.pdf",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.gif",
+    "*.mp4",
+    "*.zip",
+    "*.tar",
+    "*.gz"
+  ],
+  "gaps_identified": [
+    {
+      "type": "testing",
+      "description": "No unit tests or UI tests found",
+      "recommendation": "Add XCTest and XCUITest support for all modules"
+    },
+    {
+      "type": "game_logic",
+      "description": "Current GameScene only contains demo code, not actual minesweeper logic",
+      "recommendation": "Implement minesweeper game mechanics (grid, mines, numbers, flags)"
+    },
+    {
+      "type": "data_persistence",
+      "description": "No data storage or settings management",
+      "recommendation": "Add UserDefaults for settings and Core Data for game history"
+    },
+    {
+      "type": "error_handling",
+      "description": "Limited error handling, uses abort() on scene load failure",
+      "recommendation": "Implement proper error handling and recovery mechanisms"
+    }
+  ],
+  "next_steps": [
+    "Implement actual minesweeper game logic in GameScene.swift",
+    "Add comprehensive test coverage using XCTest framework",
+    "Create proper game assets (mine icons, number tiles, flag sprites)",
+    "Add game state management (menu, playing, won, lost)",
+    "Implement settings and preferences system"
+  ],
+  "truncated": false,
+  "scan_complete": true
+}
